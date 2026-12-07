@@ -1,0 +1,29 @@
+pce_host     = "https://<pce-host>:443"
+org_id       = 1234567
+console_host = "https://<subdomain>.illumio.ai"
+
+# Users from a CSV file (optional)
+# users_csv_file = "users.csv"
+
+# Users as HCL (optional, wins over the CSV for the same e-mail)
+users = {
+  "jane.doe@example.com" = {
+    first_name = "Jane"
+    last_name  = "Doe"
+    roles      = [{ role = "admin" }]
+  }
+  "app.owner@example.com" = {
+    first_name = "App"
+    last_name  = "Owner"
+    roles = [{
+      role  = "ruleset_manager"
+      scope = [{ type = "label", value = "/orgs/1234567/labels/42" }]
+    }]
+  }
+  "sso.user@example.com" = {
+    first_name = "Sso"
+    last_name  = "User"
+    type       = "external"
+    roles      = [{ role = "auditor" }]
+  }
+}
